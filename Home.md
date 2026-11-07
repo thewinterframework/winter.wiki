@@ -4,6 +4,8 @@ These pages mirror the versioned guides in the 3.0.0 branch's docs directory.
 
 ## Start here
 
+Building a plugin with Codex? Install the public [`$winter-development` skill](https://github.com/thewinterframework/winter/tree/3.0.0/skills/winter-development) for Winter 3 Paper and Velocity projects.
+
 1. [Getting started](getting-started): dependencies, boot class, and a first component.
 2. [Configuration](configuration): compile-time `winter.properties`, diagnostics, and YAML files.
 3. [Architecture](architecture): generated metadata and the runtime pipeline.
