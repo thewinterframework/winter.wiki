@@ -17,6 +17,7 @@ These pages mirror the versioned guides in the 3.0.0 branch's docs directory.
 - [Conditions and decorators](conditions-and-decorators): conditional components and method annotations.
 - [Scheduling](scheduling): scheduler API, timed methods, and tick conversion.
 - [Paper integration](paper-and-yaml): listeners, YAML configuration, and platform behavior.
+- [Velocity integration](velocity): proxy lifecycle, Guice, tasks, and plugin setup.
 - [Text, expressions, and utilities](utilities): Adventure text, JEXL, and common helpers.
 
 ## Extend and maintain Winter
@@ -26,4 +27,4 @@ These pages mirror the versioned guides in the 3.0.0 branch's docs directory.
 - [Migration to 3.0](migration): changes from the legacy component model.
 - [Troubleshooting](troubleshooting): build, class loading, injection, and thread issues.
 
-For class and method signatures, build the Javadocs with `./gradlew :core:javadoc :paper:javadoc` (or `gradlew.bat` on Windows). This documentation focuses on behavior, integration, and examples.
+For class and method signatures, build the Javadocs with `./gradlew :core:javadoc :paper:javadoc :velocity:javadoc` (or `gradlew.bat` on Windows). This documentation focuses on behavior, integration, and examples.
