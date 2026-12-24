@@ -1,8 +1,51 @@
 # Exposed APIs and multi-module builds
 
-`@Expose` publishes an API type. `@External` publishes a component implementation for a consuming plugin. Winter generates an API interface, a Guice-backed default implementation, a Guice module for that API, and indexes used by consumers.
+`@Expose` shares a service: every plugin that injects the contract receives the **same instance**, owned by the plugin that exposes it. `@External` publishes a component implementation that **each consumer creates for itself**. Winter generates the API interface, its Guice-backed implementation, the modules that connect both sides, and the indexes they need.
 
-## Example layout
+| You want | Use |
+| --- | --- |
+| Other plugins to call your running service (economy, homes, a connection pool) | `@Expose` on the contract |
+| Each plugin to have its own copy of a helper (serializers, command policy) | `@External` on the implementation |
+
+## Use a service of another plugin
+
+The provider only declares the contract in its API module. Its boot class is `example.economy.EconomyPlugin`, and the API module's `winter.properties` names that same package and plugin.
+
+```java
+@Expose
+public interface EconomyService {
+}
+```
+
+The consumer adds the API artifact and injects the contract. No module or annotation is needed:
+
+```kotlin
+dependencies {
+    compileOnly("example:economy-api:1.0.0")
+    annotationProcessor("example:economy-api:1.0.0")
+}
+```
+
+```java
+@Component
+public final class ShopService {
+    @Inject
+    public ShopService(final EconomyService economy) {
+    }
+}
+```
+
+Declare the provider in `paper-plugin.yml` or `@Plugin` as a dependency that loads first and whose classes are visible to the consumer. Things to know:
+
+- The service is looked up when it is injected, so exposed services you do not use cost nothing.
+- If the provider is installed but not enabled yet, injecting its service fails with a message naming its API.
+- If an optional provider is not installed, its bindings are skipped. Components that use its types still need `@RequiresPlugin` or an equivalent guard.
+- A contract the consumer already receives from an `@External` implementation keeps that binding. Any other binding for the same contract is a Guice duplicate.
+- Contracts that are not public, or not on the consumer's compile classpath, are skipped with a compiler note.
+
+## Export an implementation with `@External`
+
+This example publishes an implementation that the consumer creates in its own injector.
 
 ```text
 settings.gradle.kts
@@ -27,7 +70,7 @@ package example.api;
 
 @Expose
 public interface ProfileRepository {
-  Profile find(UUID playerId);
+    Profile find(UUID playerId);
 }
 ```
 
@@ -40,7 +83,7 @@ package example.impl;
 
 @External
 public final class SqlProfileRepository implements ProfileRepository {
-  // Implement find(UUID).
+    // Implement find(UUID).
 }
 ```
 
@@ -60,12 +103,12 @@ Use normal compile/runtime dependencies **and** annotation processor dependencie
 
 ```kotlin
 dependencies {
-  api("com.thewinterframework:paper:3.0.0")
-  annotationProcessor("com.thewinterframework:paper:3.0.0")
+    implementation("com.thewinterframework:paper:4.0.0")
+    annotationProcessor("com.thewinterframework:paper:4.0.0")
 
-  implementation(project(":api"))
-  implementation(project(":implementation"))
-  annotationProcessor(project(":implementation"))
+    implementation(project(":api"))
+    implementation(project(":implementation"))
+    annotationProcessor(project(":implementation"))
 }
 ```
 
@@ -73,9 +116,11 @@ The API and implementation modules also need Winter on their own annotation proc
 
 ## Generated behavior
 
+The API artifact contains `META-INF/winter/exposed-services.index`, which maps each contract to its generated API. The consumer processor reads it and generates `ExposedServicesModule`. The plugin that owns the API skips its own contracts.
+
 The implementation artifact contains `META-INF/winter/components.index` entries for its external components and exposed contract bindings. The consumer processor reads those indexes, adds the external components to its component wire, and wires `ExternalBindingsModule`. Guice can then inject `ProfileRepository` into consumer components. The generated `ExposeAPIModule` binds `ConsumerPluginAPI` to `DefaultConsumerPluginAPI` and sets `ConsumerPluginAPI.Provider` when enabled.
 
-This mechanism creates Guice bindings in the **consumer's** injector. The producer implementation jar must be visible to the consumer at runtime. If a producer is present only at compile time, startup will fail while loading classes or resources.
+`@External` creates Guice bindings, and therefore separate instances, in the **consumer's** injector. The producer implementation jar must be visible to the consumer at runtime. If a producer is present only at compile time, startup will fail while loading classes or resources.
 
 ## Single-module API
 
@@ -83,6 +128,7 @@ If an API and boot plugin are compiled together, set `winter.expose.bypass-api=t
 
 ## Diagnostics
 
+- `<Name>API is not available`: the provider is not enabled yet or failed to enable; declare it as a dependency that loads first.
 - Missing generated API: verify `@Expose`, the processor dependency, and `winter.project.type` or `winter.expose.bypass-api`.
 - Missing external component: verify `@External`, producer compilation, and the implementation artifact on the consumer's annotation processor path.
 - `ClassNotFoundException` at runtime: make the implementation artifact visible to the plugin class loader.

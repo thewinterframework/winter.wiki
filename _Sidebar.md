@@ -1,4 +1,4 @@
-**Winter 3**
+**Winter 4**
 
 - [Home](Home)
 - [Getting started](getting-started)
@@ -15,5 +15,10 @@
 - [Text and utilities](utilities)
 - [Extension points](extensions)
 - [API map](api-reference)
-- [Migration to 3.0](migration)
+- [Migration](migration)
 - [Troubleshooting](troubleshooting)
+
+**Addons**
+
+- [Configuration addon](https://github.com/thewinterframework/configuration/tree/4.0.0)
+- [Command addon](https://github.com/thewinterframework/command/tree/5.0.0)
