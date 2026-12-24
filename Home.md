@@ -1,6 +1,6 @@
 # Winter 4 Wiki
 
-These pages mirror the versioned guides in the 4.0.0 branch's docs directory. For Winter 3, the latest release, read the [3.0.0 guides](https://github.com/thewinterframework/winter/tree/3.0.0/docs).
+These pages mirror the versioned guides in the docs directory of Winter 4.0.0. For Winter 3, read the [3.0.0 guides](https://github.com/thewinterframework/winter/tree/3.0.0/docs).
 
 ## Start here
 
