@@ -13,6 +13,7 @@
 - [Paper integration](paper-and-yaml)
 - [Velocity integration](velocity)
 - [Text and utilities](utilities)
+- [Testing](testing)
 - [Extension points](extensions)
 - [API map](api-reference)
 - [Migration](migration)

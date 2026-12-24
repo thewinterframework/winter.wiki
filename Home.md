@@ -21,6 +21,7 @@ Building a plugin with Codex? Install the public [`$winter-development` skill](h
 - [Paper integration](paper-and-yaml): listeners, YAML configuration, and platform behavior.
 - [Velocity integration](velocity): proxy lifecycle, Guice, tasks, and plugin setup.
 - [Text, expressions, and utilities](utilities): Adventure text, JEXL, and common helpers.
+- [Testing](testing): run a plugin in a unit test without a server.
 
 ## Official addons
 
@@ -34,4 +35,4 @@ Building a plugin with Codex? Install the public [`$winter-development` skill](h
 - [Migration](migration): from Winter 3 to 4, and from Winter 2 to 3.
 - [Troubleshooting](troubleshooting): build, class loading, injection, and thread issues.
 
-For class and method signatures, build the Javadocs with `./gradlew :core:javadoc :paper:javadoc :velocity:javadoc` (or `gradlew.bat` on Windows). This documentation focuses on behavior, integration, and examples.
+For class and method signatures, build the Javadocs with `./gradlew :core:javadoc :paper:javadoc :velocity:javadoc :winter-test:javadoc` (or `gradlew.bat` on Windows). This documentation focuses on behavior, integration, and examples.
